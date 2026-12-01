@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F1E8">
+
+<title>Vitta Store — Pequenos detalhes. Uma nova forma de viver.</title>
+<meta name="description" content="Descubra produtos que combinam estilo, praticidade e bem-estar. Entre para a comunidade Vitta e receba ofertas exclusivas, cupons e novidades em primeira mão.">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vitta Store — Pequenos detalhes. Uma nova forma de viver.">
+<meta property="og:description" content="Produtos de lifestyle, autocuidado, acessórios, organização e casa. Cadastre-se e receba ofertas exclusivas.">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23344E41'/%3E%3Cpath d='M20 8c-6 4-9 8-9 13a9 9 0 0 0 18 0c0-5-3-9-9-13z' fill='%23A3B18A'/%3E%3Cpath d='M20 12v14M20 19c-2-1-4-3-5-5M20 22c2-1 4-3 5-5' stroke='%23344E41' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+/* ==========================================================================
+   VITTA STORE — LANDING PAGE
+   00. Tokens
+   01. Reset & base
+   02. Atmosphere (grain, blobs, cursor)
+   03. Typography
+   04. Utilities
+   05. Header + mobile menu
+   06. Hero
+   07. Marquee
+   08. Benefits
+   09. Categories
+   10. Lead capture + form
+   11. About
+   12. FAQ
+   13. Footer
+   14. Responsive
+   15. Reduced motion
+   ========================================================================== */
+
+/* ============================== 00. TOKENS =============================== */
+:root{
+  --green:        #344E41;
+  --green-deep:   #2A3F35;
+  --green-ink:    #1F2A24;
+  --sage:         #A3B18A;
+  --sage-soft:    #C5CFB5;
+  --sage-wash:    #E3E8D6;
+  --beige:        #F5F1E8;
+  --beige-2:      #EDE7DA;
+  --beige-3:      #E6DFCE;
+  --white:        #FFFFFF;
+  --gray:         #6B7280;
+  --gray-2:       #8B909C;
+  --gray-3:       #B5B8BE;
+
+  --line:         rgba(31,42,36,.12);
+  --line-strong:  rgba(31,42,36,.22);
+  --line-light:   rgba(255,255,255,.14);
+
+  --font-serif:   'Fraunces', 'Playfair Display', Georgia, serif;
+  --font-sans:    'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --radius-sm:    10px;
+  --radius:       18px;
+  --radius-lg:    28px;
+  --radius-xl:    40px;
+
+  --max:          1260px;
+
+  --ease:         cubic-bezier(.22,.8,.24,1);
+  --ease-out:     cubic-bezier(.16,1,.3,1);
+
+  --shadow-soft:  0 24px 60px -32px rgba(31,42,36,.28);
+  --shadow-card:  0 40px 90px -50px rgba(31,42,36,.45);
+  --shadow-img:   0 50px 120px -50px rgba(31,42,36,.55);
+}
+
+/* =========================== 01. RESET & BASE ============================ */
+*,*::before,*::after{box-sizing:border-box;}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:96px;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:var(--beige);
+  color:var(--ink, #1F2A24);
+  color:var(--green-ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+  letter-spacing:-.005em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+h1,h2,h3,h4,p,figure,blockquote{margin:0;}
+ul,ol{margin:0;padding:0;list-style:none;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+img,svg{display:block;max-width:100%;}
+input,select,textarea{font:inherit;color:inherit;}
+input[type="checkbox"]{cursor:pointer;}
+
+::selection{background:var(--sage);color:var(--green-ink);}
+
+:focus-visible{
+  outline:2px solid var(--green);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+::-webkit-scrollbar{width:11px;height:11px;}
+::-webkit-scrollbar-track{background:var(--beige-2);}
+::-webkit-scrollbar-thumb{
+  background:var(--green);
+  border-radius:99px;
+  border:3px solid var(--beige-2);
+}
+::-webkit-scrollbar-thumb:hover{background:var(--green-deep);}
+
+/* ============================ 02. ATMOSFERA ============================== */
+.grain{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:.055;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.blobs{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+  will-change:transform;
+}
+.blob-1{
+  width:640px;height:640px;
+  top:-220px;left:-180px;
+  background:radial-gradient(circle at 40% 40%, rgba(163,177,138,.55), transparent 68%);
+  opacity:.55;
+  animation:blobA 32s ease-in-out infinite alternate;
+}
+.blob-2{
+  width:560px;height:560px;
+  top:20%;right:-220px;
+  background:radial-gradient(circle at 60% 40%, rgba(163,177,138,.4), transparent 68%);
+  opacity:.5;
+  animation:blobB 40s ease-in-out infinite alternate;
+}
+.blob-3{
+  width:700px;height:700px;
+  bottom:-320px;left:36%;
+  background:radial-gradient(circle at 50% 50%, rgba(197,207,181,.5), transparent 68%);
+  opacity:.4;
+  animation:blobC 46s ease-in-out infinite alternate;
+}
+@keyframes blobA{
+  0%{transform:translate3d(0,0,0) scale(1);}
+  100%{transform:translate3d(80px,60px,0) scale(1.12);}
+}
+@keyframes blobB{
+  0%{transform:translate3d(0,0,0) scale(1.05);}
+  100%{transform:translate3d(-90px,80px,0) scale(.94);}
+}
+@keyframes blobC{
+  0%{transform:translate3d(0,0,0) scale(1);}
+  100%{transform:translate3d(60px,-80px,0) scale(1.1);}
+}
+
+/* Cursor elegante */
+.cursor{
+  position:fixed;
+  top:0;left:0;
+  width:28px;height:28px;
+  margin:-14px 0 0 -14px;
+  border-radius:50%;
+  border:1.5px solid var(--green);
+  background:transparent;
+  pointer-events:none;
+  z-index:9999;
+  opacity:0;
+  transition:opacity .4s ease, width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease), background .3s;
+  mix-blend-mode:multiply;
+  will-change:transform;
+}
+.cursor.is-active{opacity:.85;}
+.cursor.is-hover{
+  width:52px;height:52px;
+  margin:-26px 0 0 -26px;
+  background:rgba(163,177,138,.28);
+  border-color:var(--sage);
+}
+
+/* Barra de progresso */
+.progress{
+  position:fixed;
+  top:0;left:0;
+  height:2px;
+  width:0%;
+  background:var(--green);
+  z-index:9999;
+  transition:width .1s linear;
+}
+
+/* ============================ 03. TIPOGRAFIA ============================ */
+h1,h2,h3,h4{
+  font-family:var(--font-serif);
+  font-weight:400;
+  letter-spacing:-.025em;
+  line-height:1.05;
+  color:var(--green-ink);
+}
+em,i{font-style:italic;}
+
+.h-display{
+  font-family:var(--font-serif);
+  font-weight:300;
+  letter-spacing:-.035em;
+  line-height:1.02;
+}
+
+.h1{
+  font-size:clamp(2.6rem, 6.2vw, 5.2rem);
+  line-height:1.02;
+  letter-spacing:-.035em;
+}
+.h2{
+  font-size:clamp(2rem, 4.2vw, 3.4rem);
+  line-height:1.05;
+  letter-spacing:-.028em;
+}
+.h3{
+  font-size:clamp(1.35rem, 2vw, 1.65rem);
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  font-family:var(--font-sans);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:24px;
+}
+.eyebrow .num{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.95rem;
+  letter-spacing:0;
+  color:var(--sage);
+  font-weight:400;
+}
+.eyebrow::before{
+  content:'';
+  width:26px;
+  height:1px;
+  background:var(--green);
+}
+.eyebrow--light{color:var(--sage-soft);}
+.eyebrow--light::before{background:var(--sage);}
+.eyebrow--light .num{color:var(--sage);}
+
+.lead{
+  font-size:clamp(1rem, 1.25vw, 1.14rem);
+  line-height:1.72;
+  color:var(--gray);
+  max-width:58ch;
+}
+
+/* ============================= 04. UTILITIES ============================ */
+.wrap{
+  width:min(var(--max), 100% - 48px);
+  margin-inline:auto;
+  position:relative;
+  z-index:1;
+}
+
+.section{
+  position:relative;
+  padding:128px 0;
+  scroll-margin-top:88px;
+}
+.section--tight{padding:96px 0;}
+
+.section-head{
+  max-width:820px;
+  margin-bottom:72px;
+}
+.section-head--center{
+  margin-inline:auto;
+  text-align:center;
+}
+.section-head--center .lead{margin-inline:auto;}
+
+/* Reveal */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  transition-delay:var(--d, 0ms);
+  will-change:opacity, transform;
+}
+[data-reveal].is-visible{
+  opacity:1;
+  transform:none;
+}
+
+/* Botões */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:17px 30px;
+  border-radius:999px;
+  font-family:var(--font-sans);
+  font-size:.92rem;
+  font-weight:600;
+  letter-spacing:-.005em;
+  border:1px solid transparent;
+  cursor:pointer;
+  overflow:hidden;
+  isolation:isolate;
+  transition:transform .4s var(--ease), background .4s, color .4s, border-color .4s, box-shadow .4s;
+  white-space:nowrap;
+}
+.btn .icon{width:17px;height:17px;flex:none;transition:transform .4s var(--ease);}
+.btn:hover .icon{transform:translateX(3px);}
+
+.btn-primary{
+  background:var(--green);
+  color:var(--beige);
+  box-shadow:0 14px 40px -18px rgba(52,78,65,.75);
+}
+.btn-primary:hover{
+  background:var(--green-deep);
+  transform:translateY(-2px);
+  box-shadow:0 22px 50px -20px rgba(52,78,65,.9);
+}
+.btn-primary:active{transform:translateY(0);}
+
+.btn-primary::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.24) 50%, transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .9s var(--ease);
+}
+.btn-primary:hover::after{transform:translateX(120%);}
+
+.btn-ghost{
+  background:transparent;
+  color:var(--green);
+  border-color:var(--line-strong);
+}
+.btn-ghost:hover{
+  border-color:var(--green);
+  background:rgba(52,78,65,.06);
+  transform:translateY(-2px);
+}
+
+.btn-light{
+  background:var(--beige);
+  color:var(--green-ink);
+  box-shadow:0 14px 40px -18px rgba(0,0,0,.5);
+}
+.btn-light:hover{
+  background:var(--white);
+  transform:translateY(-2px);
+  box-shadow:0 22px 50px -20px rgba(0,0,0,.55);
+}
+
+.btn-block{width:100%;}
+
+/* Linha decorativa */
+.rule{
+  height:1px;
+  width:100%;
+  background:var(--line);
+}
+
+/* Ícone tile */
+.icon-tile{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:54px;height:54px;
+  border-radius:14px;
+  color:var(--green);
+  border:1px solid var(--line-strong);
+  background:var(--beige);
+  transition:transform .5s var(--ease), background .4s, color .4s, border-color .4s;
+}
+.card:hover .icon-tile{
+  transform:rotate(-6deg) scale(1.06);
+  background:var(--green);
+  color:var(--beige);
+  border-color:var(--green);
+}
+
+.sprite{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ======================== 05. HEADER + MOBILE MENU ====================== */
+.header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:900;
+  padding:20px 0;
+  transition:padding .45s var(--ease), background .45s, border-color .45s, backdrop-filter .45s;
+  border-bottom:1px solid transparent;
+}
+.header.is-scrolled{
+  padding:12px 0;
+  background:rgba(245,241,232,.85);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom-color:var(--line);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  flex:none;
+  transition:transform .4s var(--ease);
+}
+.brand:hover{transform:translateY(-1px);}
+
+.brand-mark{
+  width:36px;height:36px;
+  flex:none;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--green);
+  color:var(--sage);
+  transition:transform .5s var(--ease), background .4s;
+}
+.brand:hover .brand-mark{transform:rotate(-8deg);background:var(--green-deep);}
+.brand-mark svg{width:20px;height:20px;}
+
+.brand-word{
+  font-family:var(--font-serif);
+  font-size:1.4rem;
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:1;
+  color:var(--green-ink);
+}
+.brand-word em{
+  font-style:italic;
+  font-weight:300;
+  color:var(--green);
+  margin-left:2px;
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:5px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.5);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.nav a{
+  padding:9px 18px;
+  border-radius:999px;
+  font-size:.84rem;
+  font-weight:600;
+  color:var(--green-ink);
+  transition:background .3s, color .3s;
+}
+.nav a:hover{background:var(--green);color:var(--beige);}
+
+.header-actions{display:flex;align-items:center;gap:12px;}
+.header-actions .btn{padding:12px 24px;font-size:.83rem;}
+
+.burger{
+  display:none;
+  width:46px;height:46px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  align-items:center;
+  justify-content:center;
+  color:var(--green);
+  background:var(--beige);
+  transition:background .3s, border-color .3s;
+}
+.burger:hover{background:var(--green);color:var(--beige);border-color:var(--green);}
+.burger svg{width:20px;height:20px;}
+
+.mobile-menu{
+  position:fixed;
+  inset:0;
+  z-index:899;
+  display:flex;
+  flex-direction:column;
+  padding:120px 32px 48px;
+  background:var(--beige);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-8px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease), visibility .5s;
+}
+.mobile-menu.is-open{opacity:1;visibility:visible;transform:none;}
+
+.mobile-menu nav{
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid var(--line);
+}
+.mobile-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 4px;
+  font-family:var(--font-serif);
+  font-size:1.9rem;
+  font-weight:400;
+  letter-spacing:-.025em;
+  color:var(--green-ink);
+  border-bottom:1px solid var(--line);
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .5s var(--ease), transform .5s var(--ease), color .3s;
+}
+.mobile-menu.is-open .mobile-link{opacity:1;transform:none;}
+.mobile-menu.is-open .mobile-link:nth-child(1){transition-delay:.08s;}
+.mobile-menu.is-open .mobile-link:nth-child(2){transition-delay:.14s;}
+.mobile-menu.is-open .mobile-link:nth-child(3){transition-delay:.2s;}
+.mobile-menu.is-open .mobile-link:nth-child(4){transition-delay:.26s;}
+.mobile-menu.is-open .mobile-link:nth-child(5){transition-delay:.32s;}
+.mobile-link:hover{color:var(--green);}
+.mobile-link .icon{width:22px;height:22px;color:var(--sage);}
+
+.mobile-cta{margin-top:36px;}
+
+body.menu-open{overflow:hidden;}
+
+/* ================================ 06. HERO ============================== */
+.hero{
+  position:relative;
+  padding:156px 0 96px;
+  overflow:hidden;
+  scroll-margin-top:0;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:72px;
+  align-items:center;
+}
+
+.hero-copy{position:relative;}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px 8px 8px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.55);
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--green);
+  margin-bottom:30px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.hero-badge .dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--sage);
+  box-shadow:0 0 0 4px rgba(163,177,138,.25);
+  margin-left:6px;
+}
+
+.hero h1{
+  font-size:clamp(2.6rem, 5.8vw, 4.9rem);
+  line-height:1.02;
+  letter-spacing:-.038em;
+  font-weight:300;
+  margin-bottom:28px;
+  color:var(--green-ink);
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--green);
+  position:relative;
+  display:inline-block;
+}
+.hero h1 em::after{
+  content:'';
+  position:absolute;
+  left:0;right:0;
+  bottom:.08em;
+  height:.14em;
+  background:var(--sage);
+  opacity:.45;
+  border-radius:99px;
+  z-index:-1;
+}
+
+.hero-sub{
+  font-size:clamp(1.02rem, 1.3vw, 1.16rem);
+  line-height:1.72;
+  color:var(--gray);
+  max-width:48ch;
+  margin-bottom:38px;
+}
+
+.hero-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:22px;
+  margin-bottom:46px;
+}
+.hero-note{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.83rem;
+  color:var(--gray);
+}
+.hero-note svg{width:15px;height:15px;color:var(--sage);}
+
+.hero-trust{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+.hero-trust-item{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.hero-trust-item strong{
+  font-family:var(--font-serif);
+  font-size:1.35rem;
+  font-weight:400;
+  color:var(--green-ink);
+  letter-spacing:-.02em;
+  line-height:1;
+}
+.hero-trust-item span{
+  font-size:.74rem;
+  color:var(--gray);
+  letter-spacing:.02em;
+}
+.hero-trust-divider{
+  width:1px;height:34px;
+  background:var(--line);
+}
+
+/* Visual do hero */
+.hero-visual{
+  position:relative;
+  min-height:600px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-photo-wrap{
+  position:relative;
+  width:100%;
+  max-width:500px;
+  aspect-ratio:4/5;
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  box-shadow:var(--shadow-img);
+  background:var(--beige-2);
+}
+.hero-photo{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 1.6s var(--ease);
+}
+.hero-photo-wrap:hover .hero-photo{transform:scale(1.04);}
+
+.hero-photo-wrap::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(31,42,36,.28));
+  pointer-events:none;
+}
+
+/* Selo circular girando */
+.seal{
+  position:absolute;
+  top:-24px;
+  right:-24px;
+  width:132px;height:132px;
+  z-index:3;
+  filter:drop-shadow(0 16px 30px rgba(31,42,36,.35));
+}
+.seal svg{width:100%;height:100%;animation:spin 26s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.seal .seal-bg{fill:var(--green);}
+.seal text{
+  font-family:var(--font-sans);
+  font-size:8.2px;
+  font-weight:600;
+  letter-spacing:1.9px;
+  fill:var(--sage);
+  text-transform:uppercase;
+}
+.seal .seal-star{
+  fill:var(--sage);
+  animation:sealStar 4s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes sealStar{
+  0%,100%{transform:scale(1);opacity:.85;}
+  50%{transform:scale(1.18);opacity:1;}
+}
+
+/* Cartão flutuante */
+.float-card{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 18px 14px 14px;
+  border-radius:16px;
+  background:var(--white);
+  box-shadow:0 24px 60px -24px rgba(31,42,36,.4);
+  z-index:3;
+  max-width:250px;
+}
+.float-card--a{
+  bottom:44px;
+  left:-36px;
+  animation:floatA 7s ease-in-out infinite;
+}
+.float-card--b{
+  top:44px;
+  left:-44px;
+  animation:floatB 8.5s ease-in-out infinite;
+}
+@keyframes floatA{
+  0%,100%{transform:translateY(0) rotate(-1deg);}
+  50%{transform:translateY(-12px) rotate(.5deg);}
+}
+@keyframes floatB{
+  0%,100%{transform:translateY(0) rotate(1deg);}
+  50%{transform:translateY(10px) rotate(-.5deg);}
+}
+
+.float-thumb{
+  width:48px;height:48px;
+  border-radius:11px;
+  overflow:hidden;
+  flex:none;
+  background:var(--beige-2);
+}
+.float-thumb img{width:100%;height:100%;object-fit:cover;}
+.float-card strong{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:.98rem;
+  font-weight:500;
+  letter-spacing:-.01em;
+  color:var(--green-ink);
+  line-height:1.2;
+}
+.float-card span{
+  display:block;
+  font-size:.74rem;
+  color:var(--gray);
+  margin-top:2px;
+}
+
+/* Detalhe decorativo */
+.hero-deco{
+  position:absolute;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(12rem, 24vw, 22rem);
+  line-height:1;
+  color:var(--sage);
+  opacity:.14;
+  pointer-events:none;
+  z-index:0;
+  user-select:none;
+  letter-spacing:-.05em;
+}
+.hero-deco--1{top:-3%;left:-2%;}
+.hero-deco--2{bottom:-6%;right:-3%;transform:rotate(-6deg);}
+
+/* =============================== 07. MARQUEE ============================ */
+.marquee{
+  position:relative;
+  padding:26px 0;
+  background:var(--green);
+  color:var(--beige);
+  overflow:hidden;
+  z-index:1;
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track{animation-play-state:paused;}
+@keyframes marquee{to{transform:translateX(-50%);}}
+
+.marquee-item{
+  display:inline-flex;
+  align-items:center;
+  gap:32px;
+  padding-right:32px;
+  font-family:var(--font-serif);
+  font-size:1.05rem;
+  font-style:italic;
+  font-weight:300;
+  letter-spacing:-.01em;
+  color:var(--beige);
+  white-space:nowrap;
+}
+.marquee-item::after{
+  content:'';
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--sage);
+  flex:none;
+}
+.marquee-item .star{
+  width:14px;height:14px;
+  fill:var(--sage);
+  flex:none;
+}
+
+/* ============================== 08. BENEFITS ============================ */
+.benefits{background:var(--white);}
+
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.benefit-card{
+  position:relative;
+  padding:34px 28px 30px;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--white);
+  transition:transform .5s var(--ease), border-color .4s, box-shadow .5s, background .4s;
+  display:flex;
+  flex-direction:column;
+  min-height:260px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.benefit-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%), rgba(163,177,138,.2), transparent 62%);
+  opacity:0;
+  transition:opacity .45s;
+}
+.benefit-card:hover::before{opacity:1;}
+.benefit-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--green);
+  box-shadow:var(--shadow-card);
+}
+
+.benefit-num{
+  position:absolute;
+  top:24px;right:26px;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1rem;
+  color:var(--sage);
+  letter-spacing:0;
+  z-index:1;
+}
+
+.benefit-card .icon-tile{margin-bottom:22px;}
+
+.benefit-card h3{
+  font-family:var(--font-serif);
+  font-size:1.22rem;
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:1.25;
+  margin-bottom:10px;
+}
+.benefit-card p{
+  font-size:.88rem;
+  line-height:1.65;
+  color:var(--gray);
+  margin-top:auto;
+}
+
+/* ============================= 09. CATEGORIES =========================== */
+.categories{
+  position:relative;
+  overflow:hidden;
+}
+.categories::before{
+  content:'CATEGORIAS';
+  position:absolute;
+  top:40px;right:-20px;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:clamp(9rem, 18vw, 16rem);
+  line-height:1;
+  color:var(--green);
+  opacity:.045;
+  letter-spacing:-.04em;
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+.cat-card{
+  position:relative;
+  display:block;
+  aspect-ratio:3/4;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  background:var(--beige-2);
+  transition:transform .6s var(--ease), box-shadow .6s;
+  isolation:isolate;
+}
+.cat-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-img);
+}
+
+.cat-card:nth-child(even){
+  margin-top:60px;
+}
+
+.cat-img{
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 1.4s var(--ease);
+}
+.cat-card:hover .cat-img{transform:scale(1.07);}
+
+.cat-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg, rgba(31,42,36,.05) 0%, rgba(31,42,36,.15) 40%, rgba(31,42,36,.78) 100%);
+  z-index:1;
+}
+
+.cat-tag{
+  position:absolute;
+  top:20px;
+  left:20px;
+  z-index:2;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(245,241,232,.9);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--green);
+  font-family:var(--font-sans);
+}
+.cat-tag svg{width:12px;height:12px;}
+
+.cat-content{
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:22px;
+  z-index:2;
+  color:var(--beige);
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+}
+.cat-content h3{
+  font-family:var(--font-serif);
+  font-size:1.5rem;
+  font-weight:400;
+  color:var(--beige);
+  line-height:1.15;
+  letter-spacing:-.02em;
+}
+.cat-content h3 em{
+  display:block;
+  font-style:italic;
+  font-size:.78rem;
+  font-weight:400;
+  letter-spacing:.02em;
+  color:var(--sage-soft);
+  margin-top:6px;
+  font-family:var(--font-sans);
+}
+.cat-arrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;height:42px;
+  border-radius:50%;
+  background:rgba(245,241,232,.15);
+  border:1px solid rgba(245,241,232,.35);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--beige);
+  flex:none;
+  transition:background .4s, transform .4s var(--ease), border-color .4s;
+}
+.cat-arrow svg{width:16px;height:16px;transition:transform .4s var(--ease);}
+.cat-card:hover .cat-arrow{background:var(--beige);border-color:var(--beige);color:var(--green);}
+.cat-card:hover .cat-arrow svg{transform:rotate(-45deg);}
+
+/* =========================== 10. LEAD CAPTURE =========================== */
+.capture{
+  position:relative;
+  background:var(--green);
+  color:var(--beige);
+  overflow:hidden;
+  padding:128px 0;
+}
+.capture::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 20%, rgba(163,177,138,.18), transparent 55%),
+    radial-gradient(ellipse 50% 70% at 95% 90%, rgba(163,177,138,.14), transparent 55%);
+  pointer-events:none;
+}
+.capture::after{
+  content:'vitta';
+  position:absolute;
+  bottom:-6%;
+  right:-2%;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:clamp(14rem, 34vw, 30rem);
+  line-height:.8;
+  color:var(--sage);
+  opacity:.07;
+  letter-spacing:-.05em;
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+}
+
+.capture-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:72px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.capture-copy .eyebrow{color:var(--sage-soft);}
+.capture-copy .eyebrow::before{background:var(--sage);}
+.capture-copy .eyebrow .num{color:var(--sage);}
+
+.capture h2{
+  color:var(--beige);
+  margin-bottom:22px;
+}
+.capture h2 em{
+  font-style:italic;
+  color:var(--sage);
+  font-weight:300;
+}
+
+.capture-copy p{
+  color:var(--sage-soft);
+  font-size:1.04rem;
+  line-height:1.72;
+  max-width:46ch;
+  margin-bottom:38px;
+}
+
+.capture-perks{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding-top:30px;
+  border-top:1px solid rgba(163,177,138,.22);
+}
+.perk{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:.9rem;
+  color:var(--sage-soft);
+}
+.perk-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;height:34px;
+  border-radius:50%;
+  background:rgba(163,177,138,.14);
+  border:1px solid rgba(163,177,138,.3);
+  color:var(--sage);
+  flex:none;
+}
+.perk-icon svg{width:15px;height:15px;}
+
+/* Form card */
+.form-card{
+  position:relative;
+  padding:44px 42px 40px;
+  border-radius:var(--radius-lg);
+  background:var(--beige);
+  color:var(--green-ink);
+  box-shadow:0 50px 120px -40px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.form-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg, var(--sage), var(--green), var(--sage));
+}
+.form-card::after{
+  content:'';
+  position:absolute;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(163,177,138,.25), transparent 65%);
+  bottom:-90px;right:-90px;
+  pointer-events:none;
+}
+
+.form-head{
+  position:relative;
+  margin-bottom:28px;
+}
+.form-head h3{
+  font-family:var(--font-serif);
+  font-size:1.5rem;
+  font-weight:500;
+  letter-spacing:-.02em;
+  line-height:1.2;
+  margin-bottom:6px;
+}
+.form-head p{
+  font-size:.85rem;
+  color:var(--gray);
+}
+
+.form-body{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.field{display:flex;flex-direction:column;position:relative;}
+
+.field label{
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:8px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.field label .req{color:var(--sage);font-size:.9rem;line-height:1;}
+
+.field input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:12px;
+  border:1px solid var(--line-strong);
+  background:var(--white);
+  color:var(--green-ink);
+  font-family:var(--font-sans);
+  font-size:.94rem;
+  transition:border-color .3s, background .3s, box-shadow .3s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.field input::placeholder{color:var(--gray-3);}
+.field input:focus{
+  outline:none;
+  border-color:var(--green);
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(52,78,65,.12);
+}
+.field.invalid input{
+  border-color:#C0533F;
+  background:#FBF3F0;
+  box-shadow:0 0 0 3px rgba(192,83,63,.12);
+}
+
+.err{
+  display:block;
+  font-size:.74rem;
+  font-weight:600;
+  color:#C0533F;
+  height:0;
+  overflow:hidden;
+  opacity:0;
+  transition:height .25s var(--ease), opacity .25s, margin .25s;
+}
+.field.invalid .err{height:auto;opacity:1;margin-top:6px;}
+
+.field-check{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-top:4px;
+}
+.field-check input[type="checkbox"]{
+  width:20px;height:20px;
+  flex:none;
+  margin-top:1px;
+  accent-color:var(--green);
+  border-radius:5px;
+  cursor:pointer;
+}
+.field-check label{
+  font-size:.82rem;
+  line-height:1.55;
+  color:var(--gray);
+  letter-spacing:0;
+  text-transform:none;
+  font-weight:400;
+  cursor:pointer;
+  margin:0;
+}
+.field-check label a{
+  color:var(--green);
+  text-decoration:underline;
+  text-underline-offset:2px;
+  font-weight:600;
+}
+.field-check label a:hover{color:var(--green-deep);}
+
+.field-check.invalid label{color:#C0533F;}
+.field-check .err{flex-basis:100%;}
+
+.form-card .btn-primary{
+  margin-top:6px;
+  padding:17px 28px;
+  font-size:.95rem;
+}
+.form-card .btn-primary[disabled]{opacity:.7;cursor:not-allowed;transform:none;}
+
+.spinner{
+  display:none;
+  width:17px;height:17px;
+  border-radius:50%;
+  border:2px solid rgba(245,241,232,.35);
+  border-top-color:var(--beige);
+  animation:spin .7s linear infinite;
+}
+.btn.is-loading .spinner{display:block;}
+.btn.is-loading .icon,
+.btn.is-loading .btn-label{display:none;}
+
+.form-note{
+  font-size:.72rem;
+  color:var(--gray-2);
+  text-align:center;
+  line-height:1.55;
+  margin-top:4px;
+}
+.form-note svg{
+  display:inline-block;
+  width:12px;height:12px;
+  vertical-align:-1px;
+  margin-right:4px;
+  color:var(--sage);
+}
+
+.form-status{
+  font-size:.83rem;
+  font-weight:600;
+  line-height:1.55;
+  padding:0;
+  min-height:0;
+}
+.form-status.ok{color:var(--green);}
+.form-status.err{color:#C0533F;}
+
+/* Success state */
+.form-success{
+  position:relative;
+  text-align:center;
+  padding:16px 0 8px;
+  animation:fadeUp .7s var(--ease-out) both;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:none;}
+}
+.success-icon{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:76px;height:76px;
+  border-radius:50%;
+  background:var(--green);
+  color:var(--beige);
+  margin-bottom:22px;
+  box-shadow:0 20px 50px -18px rgba(52,78,65,.7);
+}
+.success-icon::before{
+  content:'';
+  position:absolute;
+  inset:-10px;
+  border-radius:50%;
+  border:1px dashed rgba(52,78,65,.35);
+  animation:spin 18s linear infinite;
+}
+.success-icon svg{
+  width:32px;height:32px;
+  stroke-dasharray:40;
+  stroke-dashoffset:40;
+  animation:draw .7s var(--ease-out) .3s forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0;}}
+
+.form-success h3{
+  font-family:var(--font-serif);
+  font-size:1.7rem;
+  font-weight:400;
+  letter-spacing:-.025em;
+  margin-bottom:12px;
+}
+.form-success h3 em{color:var(--green);}
+.form-success p{
+  font-size:.94rem;
+  line-height:1.7;
+  color:var(--gray);
+  max-width:36ch;
+  margin:0 auto 24px;
+}
+
+/* ================================ 11. ABOUT ============================= */
+.about{
+  position:relative;
+  overflow:hidden;
+}
+.about::before{
+  content:'';
+  position:absolute;
+  top:20%;left:-8%;
+  width:420px;height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(163,177,138,.28), transparent 68%);
+  filter:blur(60px);
+  pointer-events:none;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:80px;
+  align-items:center;
+}
+
+.about-media{
+  position:relative;
+  aspect-ratio:5/6;
+  border-radius:var(--radius-xl);
+  overflow:hidden;
+  box-shadow:var(--shadow-img);
+  background:var(--beige-2);
+}
+.about-media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 1.6s var(--ease);
+}
+.about-media:hover img{transform:scale(1.04);}
+
+.about-media-tag{
+  position:absolute;
+  bottom:24px;
+  left:24px;
+  right:24px;
+  padding:18px 22px;
+  border-radius:16px;
+  background:rgba(245,241,232,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.about-media-tag span{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.05rem;
+  color:var(--green);
+  letter-spacing:-.01em;
+}
+.about-media-tag strong{
+  font-family:var(--font-sans);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--green);
+}
+
+.about-copy .eyebrow{margin-bottom:22px;}
+.about-copy h2{margin-bottom:24px;}
+.about-copy h2 em{
+  font-style:italic;
+  color:var(--green);
+  font-weight:300;
+}
+.about-copy p{
+  font-size:1.02rem;
+  line-height:1.78;
+  color:var(--gray);
+  margin-bottom:18px;
+}
+.about-copy p strong{color:var(--green-ink);font-weight:600;}
+
+.about-sign{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:34px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+.about-sign-avatar{
+  width:54px;height:54px;
+  border-radius:50%;
+  background:var(--green);
+  color:var(--sage);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1.5rem;
+  flex:none;
+}
+.about-sign-text strong{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:1rem;
+  font-weight:500;
+  color:var(--green-ink);
+  letter-spacing:-.01em;
+}
+.about-sign-text span{
+  font-size:.8rem;
+  color:var(--gray);
+}
+
+/* ================================= 12. FAQ ============================== */
+.faq{background:var(--white);}
+
+.faq-wrap{max-width:900px;margin-inline:auto;}
+
+.faq-list{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin-top:64px;
+  border-top:1px solid var(--line);
+}
+
+.faq-item{
+  border-bottom:1px solid var(--line);
+  transition:background .4s;
+}
+.faq-item:hover{background:rgba(163,177,138,.06);}
+.faq-item.is-open{background:rgba(163,177,138,.1);}
+
+.faq-q{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  width:100%;
+  padding:28px 8px;
+  text-align:left;
+  font-family:var(--font-serif);
+  font-size:clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight:400;
+  letter-spacing:-.018em;
+  color:var(--green-ink);
+  line-height:1.35;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--green);}
+
+.faq-icon{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  color:var(--green);
+  background:transparent;
+  transition:transform .45s var(--ease), background .4s, color .4s, border-color .4s;
+}
+.faq-icon svg{width:16px;height:16px;}
+.faq-item.is-open .faq-icon{
+  transform:rotate(135deg);
+  background:var(--green);
+  color:var(--beige);
+  border-color:var(--green);
+}
+
+.faq-a{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .55s var(--ease);
+}
+.faq-a-inner{
+  padding:0 8px 30px;
+  font-size:.94rem;
+  line-height:1.78;
+  color:var(--gray);
+  max-width:72ch;
+}
+
+/* ================================ 13. FOOTER ============================ */
+.footer{
+  position:relative;
+  background:var(--green-ink);
+  color:var(--sage-soft);
+  padding:96px 0 0;
+  overflow:hidden;
+}
+.footer::before{
+  content:'';
+  position:absolute;
+  top:-180px;left:50%;
+  transform:translateX(-50%);
+  width:800px;height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(163,177,138,.2), transparent 66%);
+  filter:blur(70px);
+  pointer-events:none;
+}
+
+.footer-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1.2fr;
+  gap:56px;
+  padding-bottom:72px;
+}
+
+.footer-brand .brand-word{color:var(--beige);}
+.footer-brand .brand-word em{color:var(--sage);}
+.footer-brand .brand-mark{background:var(--sage);color:var(--green-ink);}
+
+.footer-brand p{
+  font-size:.9rem;
+  line-height:1.75;
+  color:var(--sage-soft);
+  margin:26px 0 28px;
+  max-width:34ch;
+  opacity:.85;
+}
+
+.footer h4{
+  font-family:var(--font-sans);
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--sage);
+  margin-bottom:22px;
+}
+
+.footer-links{display:flex;flex-direction:column;gap:13px;}
+.footer-links a{
+  font-size:.88rem;
+  color:var(--sage-soft);
+  opacity:.85;
+  transition:opacity .3s, color .3s, transform .3s var(--ease);
+  width:fit-content;
+}
+.footer-links a:hover{opacity:1;color:var(--beige);transform:translateX(3px);}
+
+.footer-contact{display:flex;flex-direction:column;gap:14px;}
+.footer-contact a{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.88rem;
+  color:var(--sage-soft);
+  opacity:.85;
+  transition:opacity .3s, color .3s;
+  width:fit-content;
+  word-break:break-word;
+}
+.footer-contact a:hover{opacity:1;color:var(--beige);}
+.footer-contact svg{width:15px;height:15px;color:var(--sage);flex:none;}
+
+.socials{
+  display:flex;
+  gap:10px;
+  margin-top:26px;
+}
+.social{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;height:42px;
+  border-radius:50%;
+  border:1px solid rgba(163,177,138,.28);
+  background:rgba(163,177,138,.06);
+  color:var(--sage-soft);
+  transition:all .35s var(--ease);
+}
+.social:hover{
+  background:var(--sage);
+  color:var(--green-ink);
+  border-color:var(--sage);
+  transform:translateY(-3px);
+}
+.social svg{width:17px;height:17px;}
+
+.footer-wordmark{
+  position:relative;
+  overflow:hidden;
+  user-select:none;
+  padding-bottom:6px;
+}
+.footer-wordmark span{
+  display:block;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(5rem, 20vw, 18rem);
+  line-height:.82;
+  letter-spacing:-.05em;
+  text-align:center;
+  color:var(--sage);
+  opacity:.14;
+  white-space:nowrap;
+}
+
+.footer-bottom{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px;
+  padding:24px 0 36px;
+  border-top:1px solid rgba(163,177,138,.18);
+  font-size:.78rem;
+  color:var(--sage-soft);
+  opacity:.8;
+}
+.footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-bottom-links a{transition:opacity .3s;}
+.footer-bottom-links a:hover{opacity:1;color:var(--beige);}
+
+.footer-tagline{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.88rem;
+  color:var(--sage);
+}
+
+/* ============================== 14. RESPONSIVE ========================== */
+@media (max-width:1100px){
+  .hero-grid{gap:48px;}
+  .categories-grid{grid-template-columns:repeat(2,1fr);}
+  .cat-card:nth-child(even){margin-top:0;}
+  .cat-card:nth-child(1),
+  .cat-card:nth-child(4){margin-top:50px;}
+  .benefits-grid{grid-template-columns:repeat(2,1fr);}
+  .capture-grid{gap:48px;}
+  .about-grid{gap:48px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:44px;}
+}
+
+@media (max-width:980px){
+  .nav{display:none;}
+  .header-actions .btn{display:none;}
+  .burger{display:inline-flex;}
+  .hero{padding:132px 0 72px;}
+  .hero-grid{grid-template-columns:1fr;gap:72px;}
+  .hero-visual{min-height:auto;}
+  .hero-photo-wrap{max-width:440px;margin-inline:auto;}
+  .float-card--a{left:-12px;bottom:32px;}
+  .float-card--b{left:auto;right:-12px;top:32px;}
+  .seal{width:110px;height:110px;right:-12px;top:-16px;}
+  .capture-grid{grid-template-columns:1fr;gap:56px;}
+  .about-grid{grid-template-columns:1fr;gap:56px;}
+  .about-media{max-width:520px;margin-inline:auto;aspect-ratio:4/5;}
+  .section{padding:96px 0;}
+  .capture{padding:96px 0;}
+}
+
+@media (max-width:760px){
+  .wrap{width:calc(100% - 36px);}
+  .section{padding:72px 0;}
+  .hero{padding:120px 0 56px;}
+  .hero h1{font-size:clamp(2.2rem, 9vw, 3.2rem);}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:14px;}
+  .hero-actions .btn{width:100%;}
+  .hero-trust{gap:16px;}
+  .hero-trust-divider{display:none;}
+  .benefits-grid{grid-template-columns:1fr;}
+  .categories-grid{grid-template-columns:1fr;gap:18px;}
+  .cat-card:nth-child(1),
+  .cat-card:nth-child(4){margin-top:0;}
+  .cat-card{aspect-ratio:4/5;}
+  .form-card{padding:32px 24px;}
+  .capture::after{font-size:11rem;bottom:-4%;}
+  .footer-grid{grid-template-columns:1fr;gap:36px;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+  .faq-q{padding:22px 4px;}
+  .faq-a-inner{padding:0 4px 24px;}
+  .about-media-tag{padding:14px 16px;flex-direction:column;align-items:flex-start;gap:4px;}
+  .hero-deco{display:none;}
+  .categories::before{font-size:7rem;top:16px;}
+}
+
+@media (max-width:480px){
+  .brand-word{font-size:1.24rem;}
+  .hero-badge{font-size:.7rem;}
+  .form-head h3{font-size:1.32rem;}
+  .form-card{padding:28px 20px;}
+  .float-card{padding:10px 14px 10px 10px;gap:10px;max-width:210px;}
+  .float-thumb{width:40px;height:40px;}
+  .float-card strong{font-size:.85rem;}
+  .float-card span{font-size:.68rem;}
+}
+
+/* =========================== 15. REDUCED MOTION ========================= */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,
+  *::before,
+  *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  [data-reveal]{opacity:1 !important;transform:none !important;}
+  .cursor{display:none;}
+  .seal svg{animation:none;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================== SPRITE =============================== -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="ic-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
+  <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></symbol>
+  <symbol id="ic-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.4l8.8-8.7a5 5 0 0 0 0-7.1Z"/></symbol>
+  <symbol id="ic-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="ic-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="ic-whatsapp" viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 0 0 3.2 12a7.9 7.9 0 0 0 1 3.9L3 21l5.2-1.4a7.9 7.9 0 0 0 3.8 1 8 8 0 0 0 5.6-14.2z"/><path d="M8.5 9.5c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .6.4l.6 1.5c.1.3 0 .5-.1.6l-.4.5c-.2.2-.2.4-.1.6a4.8 4.8 0 0 0 2.2 1.9c.3.1.5.1.6-.1l.5-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.5-.5.6-.4.1-.9.2-1.4.1a7 7 0 0 1-4-2.6 6.7 6.7 0 0 1-1.6-3.6c0-.4.1-.8.5-1z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8-6.1-3.5-6.1 3.5 1.5-6.8L2.2 9l6.9-.7z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- ============================ ATMOSFERA =============================== -->
+<div class="grain" aria-hidden="true"></div>
+<div class="blobs" aria-hidden="true">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <span class="blob blob-3"></span>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- =============================== HEADER =============================== -->
+<header class="header" id="header">
+  <div class="wrap header-inner">
+
+    <a href="#inicio" class="brand" aria-label="Vitta Store — início">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3c-3.5 2.5-5.5 5-5.5 8a5.5 5.5 0 0 0 11 0c0-3-2-5.5-5.5-8z"/>
+          <path d="M12 7v9"/>
+          <path d="M12 11c-1.2-.6-2.2-1.6-2.8-2.8"/>
+          <path d="M12 13c1.2-.6 2.2-1.6 2.8-2.8"/>
+        </svg>
+      </span>
+      <span class="brand-word">Vitta<em>.</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#cadastro" class="btn btn-primary">
+        Quero receber ofertas
+        <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="burgerIcon" aria-hidden="true"><use href="#ic-menu"/></svg>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- ============================= MOBILE MENU ============================ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav aria-label="Navegação mobile">
+    <a href="#inicio" class="mobile-link" data-mobile-link>Início <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+    <a href="#beneficios" class="mobile-link" data-mobile-link>Benefícios <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+    <a href="#categorias" class="mobile-link" data-mobile-link>Categorias <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+    <a href="#sobre" class="mobile-link" data-mobile-link>Sobre <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+    <a href="#faq" class="mobile-link" data-mobile-link>FAQ <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+  </nav>
+  <div class="mobile-cta">
+    <a href="#cadastro" class="btn btn-primary btn-block" data-mobile-link>
+      Quero receber ofertas
+      <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg>
+    </a>
+  </div>
+</div>
+
+<main>
+
+  <!-- ================================= HERO ============================= -->
+  <section class="hero" id="inicio">
+    <span class="hero-deco hero-deco--1" aria-hidden="true">V</span>
+    <span class="hero-deco hero-deco--2" aria-hidden="true">itta</span>
+
+    <div class="wrap hero-grid">
+
+      <div class="hero-copy">
+        <span class="hero-badge" data-reveal>
+          <span class="dot"></span>
+          Vitta Store · Lifestyle & autocuidado
+        </span>
+
+        <h1 data-reveal style="--d:80ms">
+          Pequenos detalhes.<br>
+          Uma nova <em>forma de viver.</em>
+        </h1>
+
+        <p class="hero-sub" data-reveal style="--d:160ms">
+          Descubra produtos que combinam estilo, praticidade e bem-estar
+          para transformar sua rotina — com curadoria feita para quem
+          valoriza o que é essencial.
+        </p>
+
+        <div class="hero-actions" data-reveal style="--d:240ms">
+          <a href="#cadastro" class="btn btn-primary">
+            Quero receber ofertas exclusivas
+            <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </a>
+          <span class="hero-note">
+            <svg aria-hidden="true"><use href="#ic-check"/></svg>
+            Cadastre-se gratuitamente
+          </span>
+        </div>
+
+        <div class="hero-trust" data-reveal style="--d:320ms">
+          <div class="hero-trust-item">
+            <strong>Curadoria</strong>
+            <span>Seleção criteriosa</span>
+          </div>
+          <div class="hero-trust-divider" aria-hidden="true"></div>
+          <div class="hero-trust-item">
+            <strong>Exclusivo</strong>
+            <span>Ofertas para membros</span>
+          </div>
+          <div class="hero-trust-divider" aria-hidden="true"></div>
+          <div class="hero-trust-item">
+            <strong>Contínuo</strong>
+            <span>Novidades semanais</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-reveal style="--d:200ms">
+
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle class="seal-bg" cx="50" cy="50" r="50"/>
+            <defs>
+              <path id="sealPath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
+            </defs>
+            <text>
+              <textPath href="#sealPath" startOffset="0">
+                VITTA · EXCLUSIVO · VITTA · EXCLUSIVO · VITTA · EXCLUSIVO ·
+              </textPath>
+            </text>
+            <g class="seal-star" transform="translate(50 50)">
+              <path d="M 0,-7 L 1.6,-2 L 7,0 L 1.6,2 L 0,7 L -1.6,2 L -7,0 L -1.6,-2 Z" fill="currentColor"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="float-card float-card--b" aria-hidden="true">
+          <div class="float-thumb">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=200&q=70" alt="">
+          </div>
+          <div>
+            <strong>Novidades toda semana</strong>
+            <span>Curadoria Vitta</span>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrap">
+          <img class="hero-photo"
+               src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1000&q=80"
+               alt="Composição editorial de produtos de autocuidado e lifestyle em tons naturais"
+               loading="eager" fetchpriority="high">
+        </div>
+
+        <div class="float-card float-card--a" aria-hidden="true">
+          <div class="float-thumb">
+            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=200&q=70" alt="">
+          </div>
+          <div>
+            <strong>Autocuidado em alta</strong>
+            <span>Coleção da semana</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================== MARQUEE ============================ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Ofertas exclusivas</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Cupons especiais</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Novidades em primeira mão</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Acesso antecipado</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Curadoria Vitta</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Ofertas exclusivas</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Cupons especiais</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Novidades em primeira mão</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Acesso antecipado</span>
+      <span class="marquee-item"><svg class="star" viewBox="0 0 24 24"><use href="#ic-star"/></svg> Curadoria Vitta</span>
+    </div>
+  </div>
+
+  <!-- ============================== BENEFITS ============================ -->
+  <section class="section benefits" id="beneficios">
+    <div class="wrap">
+
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="num">01</span> Vantagens</span>
+        <h2 class="h2">Ser Vitta tem<br> suas <em>vantagens.</em></h2>
+        <p class="lead">
+          Ao entrar para a comunidade Vitta, você passa a receber uma curadoria
+          pensada para o seu dia a dia — sem excesso, sem ruído.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+
+        <article class="benefit-card" data-spotlight data-reveal style="--d:0ms">
+          <span class="benefit-num">i</span>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#ic-tag"/></svg></div>
+          <h3>Ofertas exclusivas</h3>
+          <p>Descontos e condições especiais reservados para quem faz parte da comunidade.</p>
+        </article>
+
+        <article class="benefit-card" data-spotlight data-reveal style="--d:90ms">
+          <span class="benefit-num">ii</span>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#ic-ticket"/></svg></div>
+          <h3>Cupons especiais</h3>
+          <p>Cupons sazonais e códigos de desconto enviados diretamente para você.</p>
+        </article>
+
+        <article class="benefit-card" data-spotlight data-reveal style="--d:180ms">
+          <span class="benefit-num">iii</span>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#ic-sparkles"/></svg></div>
+          <h3>Novidades em primeira mão</h3>
+          <p>Veja os lançamentos antes de todo mundo e acompanhe a curadoria semanal.</p>
+        </article>
+
+        <article class="benefit-card" data-spotlight data-reveal style="--d:270ms">
+          <span class="benefit-num">iv</span>
+          <div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#ic-zap"/></svg></div>
+          <h3>Acesso antecipado</h3>
+          <p>Participe de vendas privadas e garanta peças antes que esgotem.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CATEGORIES =========================== -->
+  <section class="section categories" id="categorias">
+    <div class="wrap">
+
+      <div class="section-head" data-reveal>
+        <span class="eyebrow"><span class="num">02</span> Universo Vitta</span>
+        <h2 class="h2">Tudo o que<br> combina <em>com você.</em></h2>
+        <p class="lead">
+          Quatro universos, uma mesma filosofia: escolher bem para viver melhor.
+          Conheça as categorias que compõem a nossa curadoria.
+        </p>
+      </div>
+
+      <div class="categories-grid">
+
+        <a href="#cadastro" class="cat-card" data-reveal style="--d:0ms">
+          <img class="cat-img"
+               src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80"
+               alt="Produtos de autocuidado dispostos em composição minimalista"
+               loading="lazy">
+          <span class="cat-overlay"></span>
+          <span class="cat-tag"><svg aria-hidden="true"><use href="#ic-heart"/></svg> Categoria</span>
+          <div class="cat-content">
+            <h3>Autocuidado<em>Rituais, pele, bem-estar</em></h3>
+            <span class="cat-arrow"><svg aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+          </div>
+        </a>
+
+        <a href="#cadastro" class="cat-card" data-reveal style="--d:90ms">
+          <img class="cat-img"
+               src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80"
+               alt="Acessórios delicados em composição editorial"
+               loading="lazy">
+          <span class="cat-overlay"></span>
+          <span class="cat-tag"><svg aria-hidden="true"><use href="#ic-gem"/></svg> Categoria</span>
+          <div class="cat-content">
+            <h3>Acessórios<em>Detalhes que assinam</em></h3>
+            <span class="cat-arrow"><svg aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+          </div>
+        </a>
+
+        <a href="#cadastro" class="cat-card" data-reveal style="--d:180ms">
+          <img class="cat-img"
+               src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
+               alt="Espaço organizado com objetos funcionais e elegantes"
+               loading="lazy">
+          <span class="cat-overlay"></span>
+          <span class="cat-tag"><svg aria-hidden="true"><use href="#ic-grid"/></svg> Categoria</span>
+          <div class="cat-content">
+            <h3>Organização<em>Ordem que acalma</em></h3>
+            <span class="cat-arrow"><svg aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+          </div>
+        </a>
+
+        <a href="#cadastro" class="cat-card" data-reveal style="--d:270ms">
+          <img class="cat-img"
+               src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=800&q=80"
+               alt="Ambiente de casa com design acolhedor e contemporâneo"
+               loading="lazy">
+          <span class="cat-overlay"></span>
+          <span class="cat-tag"><svg aria-hidden="true"><use href="#ic-home"/></svg> Categoria</span>
+          <div class="cat-content">
+            <h3>Casa & lifestyle<em>Cenários do cotidiano</em></h3>
+            <span class="cat-arrow"><svg aria-hidden="true"><use href="#ic-arrow"/></svg></span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LEAD CAPTURE ========================== -->
+  <section class="capture" id="cadastro">
+    <div class="wrap capture-grid">
+
+      <div class="capture-copy">
+        <span class="eyebrow eyebrow--light" data-reveal><span class="num">03</span> Comunidade Vitta</span>
+        <h2 class="h2" data-reveal style="--d:80ms">
+          Seu próximo achado<br>
+          <em>começa aqui.</em>
+        </h2>
+        <p data-reveal style="--d:160ms">
+          Entre para a comunidade Vitta e receba novidades, descontos e
+          oportunidades especiais diretamente no seu WhatsApp ou e-mail.
+        </p>
+
+        <div class="capture-perks" data-reveal style="--d:240ms">
+          <div class="perk">
+            <span class="perk-icon"><svg aria-hidden="true"><use href="#ic-sparkles"/></svg></span>
+            Curadoria semanal com o que realmente vale a pena
+          </div>
+          <div class="perk">
+            <span class="perk-icon"><svg aria-hidden="true"><use href="#ic-ticket"/></svg></span>
+            Cupons e condições exclusivas para membros
+          </div>
+          <div class="perk">
+            <span class="perk-icon"><svg aria-hidden="true"><use href="#ic-shield"/></svg></span>
+            Sem spam. Cancele quando quiser, com um clique
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card" data-reveal style="--d:200ms">
+
+        <div class="form-head">
+          <h3>Faça parte da Vitta</h3>
+          <p>Cadastro gratuito · Sem compromisso</p>
+        </div>
+
+        <form id="leadForm" class="form-body" novalidate autocomplete="on">
+          <div class="field">
+            <label for="nome">Nome completo <span class="req">*</span></label>
+            <input id="nome" name="nome" type="text" placeholder="Como podemos te chamar?"
+                   autocomplete="name" required minlength="2" aria-describedby="err-nome">
+            <span class="err" id="err-nome" data-err-for="nome"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="voce@email.com"
+                   autocomplete="email" required aria-describedby="err-email">
+            <span class="err" id="err-email" data-err-for="email"></span>
+          </div>
+
+          <div class="field">
+            <label for="whatsapp">WhatsApp <span class="req">*</span></label>
+            <input id="whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000"
+                   autocomplete="tel" inputmode="tel" required aria-describedby="err-whatsapp">
+            <span class="err" id="err-whatsapp" data-err-for="whatsapp"></span>
+          </div>
+
+          <div class="field-check" id="consentField">
+            <input id="consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+            <label for="consent">
+              Concordo em receber comunicações comerciais da Vitta Store
+              e declaro que li e aceito a
+              <a href="#" data-legal="privacidade">Política de Privacidade</a>.
+            </label>
+            <span class="err" id="err-consent" data-err-for="consent"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <span class="btn-label">Quero fazer parte!</span>
+            <span class="spinner" aria-hidden="true"></span>
+            <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+          <p class="form-note">
+            <svg aria-hidden="true"><use href="#ic-shield"/></svg>
+            Seus dados estão seguros. Não compartilhamos suas informações com terceiros.
+          </p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== ABOUT ============================== -->
+  <section class="section about" id="sobre">
+    <div class="wrap about-grid">
+
+      <div class="about-media" data-reveal>
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80"
+             alt="Ambiente minimalista com objetos de design e tons naturais"
+             loading="lazy">
+        <div class="about-media-tag">
+          <span>“Menos, porém melhor.”</span>
+          <strong>Filosofia Vitta</strong>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow" data-reveal><span class="num">04</span> Sobre nós</span>
+        <h2 class="h2" data-reveal style="--d:80ms">
+          Mais que produtos.<br>
+          Uma <em>escolha</em> para sua rotina.
+        </h2>
+        <p data-reveal style="--d:140ms">
+          A Vitta Store acredita que produtos bem escolhidos podem tornar o cotidiano
+          mais prático, agradável e cheio de personalidade. Por isso, cada item da nossa
+          curadoria passa por um olhar atento: design, funcionalidade e a sensação de
+          que aquilo faz sentido na sua vida.
+        </p>
+        <p data-reveal style="--d:200ms">
+          Não vendemos excesso. Vendemos <strong>escolha</strong> — o detalhe que muda
+          o dia, o objeto que você olha e sente que combinou com você.
+        </p>
+
+        <div class="about-sign" data-reveal style="--d:260ms">
+          <div class="about-sign-avatar">V</div>
+          <div class="about-sign-text">
+            <strong>Curadoria Vitta</strong>
+            <span>Feita com calma, para durar.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================ FAQ =============================== -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq-wrap">
+
+      <div class="section-head section-head--center" data-reveal>
+        <span class="eyebrow"><span class="num">05</span> Perguntas frequentes</span>
+        <h2 class="h2">Ainda tem <em>dúvidas?</em></h2>
+        <p class="lead">
+          Reunimos as perguntas mais comuns sobre o cadastro e a comunidade Vitta.
+        </p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" aria-expanded="false">
+            Como faço para receber as ofertas?
+            <span class="faq-icon"><svg aria-hidden="true"><use href="#ic-plus"/></svg></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Basta preencher o formulário de cadastro com seu nome, e-mail e WhatsApp.
+              A partir daí, você passa a receber as novidades, cupons e ofertas
+              exclusivas pelos canais escolhidos.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" aria-expanded="false">
+            O cadastro é gratuito?
+            <span class="faq-icon"><svg aria-hidden="true"><use href="#ic-plus"/></svg></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Sim, totalmente gratuito. Não há mensalidade, taxa ou compromisso de compra.
+              O cadastro existe apenas para que você receba as ofertas e novidades em
+              primeira mão.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" aria-expanded="false">
+            Meus dados estarão seguros?
+            <span class="faq-icon"><svg aria-hidden="true"><use href="#ic-plus"/></svg></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Sim. Seus dados são utilizados exclusivamente para o envio das comunicações
+              que você autorizou e não são compartilhados com terceiros. Você pode
+              solicitar a remoção dos seus dados a qualquer momento.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" aria-expanded="false">
+            Como receberei as novidades?
+            <span class="faq-icon"><svg aria-hidden="true"><use href="#ic-plus"/></svg></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              As novidades são enviadas por e-mail e/ou WhatsApp, conforme o canal que
+              você indicar no cadastro. A frequência é pensada para não incomodar —
+              priorizamos o que realmente importa.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" aria-expanded="false">
+            Como entro em contato com a loja?
+            <span class="faq-icon"><svg aria-hidden="true"><use href="#ic-plus"/></svg></span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Você pode falar com a gente pelo e-mail comercial ou pelo WhatsApp
+              indicados no rodapé da página. Teremos prazer em ajudar com qualquer
+              dúvida sobre cadastro, produtos ou pedidos.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================================ FOOTER ============================== -->
+<footer class="footer">
+  <div class="wrap">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#inicio" class="brand" aria-label="Vitta Store — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c-3.5 2.5-5.5 5-5.5 8a5.5 5.5 0 0 0 11 0c0-3-2-5.5-5.5-8z"/>
+              <path d="M12 7v9"/>
+              <path d="M12 11c-1.2-.6-2.2-1.6-2.8-2.8"/>
+              <path d="M12 13c1.2-.6 2.2-1.6 2.8-2.8"/>
+            </svg>
+          </span>
+          <span class="brand-word">Vitta<em>.</em></span>
+        </a>
+
+        <p>
+          Produtos com curadoria para transformar o cotidiano em algo mais
+          prático, bonito e cheio de personalidade.
+        </p>
+
+        <div class="socials">
+          <a href="#" class="social" aria-label="Instagram da Vitta Store" data-social="instagram">
+            <svg aria-hidden="true"><use href="#ic-instagram"/></svg>
+          </a>
+          <a href="#" class="social" aria-label="WhatsApp da Vitta Store" data-social="whatsapp">
+            <svg aria-hidden="true"><use href="#ic-whatsapp"/></svg>
+          </a>
+          <a href="#cadastro" class="social" aria-label="Cadastre-se na Vitta Store">
+            <svg aria-hidden="true"><use href="#ic-mail"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <nav class="footer-links" aria-label="Navegação do rodapé">
+          <a href="#inicio">Início</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4>Comunidade</h4>
+        <nav class="footer-links" aria-label="Comunidade">
+          <a href="#cadastro">Fazer parte</a>
+          <a href="#beneficios">Ofertas exclusivas</a>
+          <a href="#beneficios">Cupons especiais</a>
+          <a href="#beneficios">Acesso antecipado</a>
+          <a href="#categorias">Universo Vitta</a>
+        </nav>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <div class="footer-contact">
+          <a href="#" id="footerMailLink">
+            <svg aria-hidden="true"><use href="#ic-mail"/></svg>
+            <span id="footerMailText">contato@vittastore.com</span>
+          </a>
+          <a href="#" id="footerPhoneLink">
+            <svg aria-hidden="true"><use href="#ic-phone"/></svg>
+            <span id="footerPhoneText">WhatsApp a configurar</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">
+      <span>Vitta.</span>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2025</span> Vitta Store. Todos os direitos reservados.</span>
+      <div class="footer-bottom-links">
+        <a href="#" data-legal="privacidade">Política de privacidade</a>
+        <a href="#" data-legal="termos">Termos de uso</a>
+      </div>
+      <span class="footer-tagline">Pequenos detalhes, uma nova forma de viver.</span>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   VITTA STORE — SCRIPTS
+   1. Configuração
+   2. Utilidades + tracking
+   3. Header + mobile menu
+   4. Progress + reveal + spotlight
+   5. Cursor elegante
+   6. FAQ accordion
+   7. Formulário (máscara, validação, envio)
+   8. Aplicação de configuração
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CONFIGURAÇÃO
+   -------------------------------------------------------------------------- */
+const VITTA_CONFIG = {
+  // Endpoint que receberá o POST do cadastro (REST, Formspree, n8n, CRM, etc.)
+  leadEndpoint: "",
+
+  // Método HTTP do envio
+  leadMethod: "POST",
+
+  // Cabeçalhos adicionais
+  leadHeaders: {
+    "Content-Type": "application/json"
+  },
+
+  // Contatos exibidos
+  contact: {
+    email: "contato@vittastore.com",
+    phoneLabel: "WhatsApp a configurar",
+    phoneHref: "#",
+    whatsapp: "" // ex.: "https://wa.me/5511999999999"
+  },
+
+  // Redes sociais
+  social: {
+    instagram: "#",
+    whatsapp: "#"
+  },
+
+  // Páginas legais
+  legal: {
+    privacidade: "#",
+    termos: "#"
+  },
+
+  // Rastreamento (opcional)
+  tracking: {
+    ga4: false,
+    metaPixel: false
+  }
+};
+
+/* --------------------------------------------------------------------------
+   2. UTILIDADES + TRACKING
+   -------------------------------------------------------------------------- */
+const $  = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(pointer:fine)").matches;
+
+/**
+ * Envia um evento para GA4 e Meta Pixel (se disponíveis).
+ * Estrutura preparada — basta configurar os IDs nos scripts oficiais.
+ */
+function track(eventName, params = {}) {
+  try {
+    if (window.dataLayer) {
+      window.dataLayer.push({
+        event: eventName,
+        ...params
+      });
+    }
+    if (typeof window.gtag === "function" && VITTA_CONFIG.tracking.ga4) {
+      window.gtag("event", eventName, params);
+    }
+    if (typeof window.fbq === "function" && VITTA_CONFIG.tracking.metaPixel) {
+      // Meta Pixel usa nomes próprios; mapeamos "lead_conversion" para "Lead"
+      const metaEvent = eventName === "lead_conversion" ? "Lead" : eventName;
+      window.fbq("trackCustom", metaEvent, params);
+    }
+  } catch (err) {
+    // Silencioso: rastreamento nunca deve quebrar a experiência
+    console.debug("[Vitta] tracking error:", err);
+  }
+}
+
+// Visualização de página
+track("view_page", { page: "landing_vitta" });
+
+/* --------------------------------------------------------------------------
+   3. HEADER + MOBILE MENU
+   -------------------------------------------------------------------------- */
+const header = $("#header");
+const burger = $("#burger");
+const burgerIcon = $("#burgerIcon");
+const mobileMenu = $("#mobileMenu");
+let menuOpen = false;
+
+function setMenu(open) {
+  menuOpen = open;
+  mobileMenu.classList.toggle("is-open", open);
+  mobileMenu.setAttribute("aria-hidden", String(!open));
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  burgerIcon.querySelector("use").setAttribute("href", open ? "#ic-x" : "#ic-menu");
+  document.body.classList.toggle("menu-open", open);
+}
+
+burger.addEventListener("click", () => setMenu(!menuOpen));
+
+$$("[data-mobile-link]").forEach(link => {
+  link.addEventListener("click", () => setMenu(false));
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && menuOpen) setMenu(false);
+});
+
+/* --------------------------------------------------------------------------
+   4. PROGRESS + REVEAL + SPOTLIGHT
+   -------------------------------------------------------------------------- */
+const progressBar = $("#progress");
+
+function onScroll() {
+  const y = window.scrollY;
+
+  // Header
+  header.classList.toggle("is-scrolled", y > 24);
+
+  // Progresso
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  progressBar.style.width = pct + "%";
+}
+
+let ticking = false;
+window.addEventListener("scroll", () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    onScroll();
+    ticking = false;
+  });
+}, { passive: true });
+onScroll();
+
+// Reveal
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+
+$$("[data-reveal]").forEach(el => revealObserver.observe(el));
+
+// Spotlight nos cards de benefícios
+$$("[data-spotlight]").forEach(el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+// Tracking de cliques em CTAs
+$$('a[href="#cadastro"]').forEach(el => {
+  el.addEventListener("click", () => {
+    track("cta_click", {
+      cta_text: (el.textContent || "").trim().slice(0, 60),
+      location: el.closest("section")?.id || "header"
+    });
+  });
+});
+
+/* --------------------------------------------------------------------------
+   5. CURSOR ELEGANTE
+   -------------------------------------------------------------------------- */
+const cursor = $("#cursor");
+if (cursor && finePointer && !prefersReducedMotion) {
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+
+  window.addEventListener("pointermove", e => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    cursor.classList.add("is-active");
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    cursor.classList.remove("is-active");
+  });
+
+  document.addEventListener("pointerover", e => {
+    if (e.target.closest("a, button, input, label, .cat-card, .faq-q")) {
+      cursor.classList.add("is-hover");
+    }
+  });
+  document.addEventListener("pointerout", e => {
+    if (e.target.closest("a, button, input, label, .cat-card, .faq-q")) {
+      cursor.classList.remove("is-hover");
+    }
+  });
+
+  (function loop() {
+    currentX += (targetX - currentX) * 0.18;
+    currentY += (targetY - currentY) * 0.18;
+    cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* --------------------------------------------------------------------------
+   6. FAQ ACCORDION
+   -------------------------------------------------------------------------- */
+$$(".faq-item").forEach(item => {
+  const button = $(".faq-q", item);
+  const panel = $(".faq-a", item);
+
+  button.addEventListener("click", () => {
+    const isOpen = item.classList.contains("is-open");
+
+    // Fecha todos
+    $$(".faq-item").forEach(other => {
+      if (other !== item) {
+        other.classList.remove("is-open");
+        $(".faq-q", other).setAttribute("aria-expanded", "false");
+        $(".faq-a", other).style.maxHeight = null;
+      }
+    });
+
+    if (isOpen) {
+      item.classList.remove("is-open");
+      button.setAttribute("aria-expanded", "false");
+      panel.style.maxHeight = null;
+    } else {
+      item.classList.add("is-open");
+      button.setAttribute("aria-expanded", "true");
+      panel.style.maxHeight = panel.scrollHeight + "px";
+    }
+  });
+});
+
+window.addEventListener("resize", () => {
+  const open = $(".faq-item.is-open");
+  if (open) {
+    const panel = $(".faq-a", open);
+    panel.style.maxHeight = panel.scrollHeight + "px";
+  }
+});
+
+/* --------------------------------------------------------------------------
+   7. FORMULÁRIO DE CAPTURA
+   -------------------------------------------------------------------------- */
+const form       = $("#leadForm");
+const submitBtn  = $("#submitBtn");
+const formStatus = $("#formStatus");
+const whatsappEl = $("#whatsapp");
+const consentEl  = $("#consent");
+const consentField = $("#consentField");
+
+let formSubmittedOnce = false;
+let formStarted = false;
+
+// Tracking de início de preenchimento
+form.addEventListener("focusin", () => {
+  if (!formStarted) {
+    formStarted = true;
+    track("form_start", { form: "lead_vitta" });
+  }
+}, { once: true });
+
+/* --- Máscara de WhatsApp brasileiro ---------------------------------- */
+function maskWhatsApp(value) {
+  let v = value.replace(/\D/g, "").slice(0, 11);
+  if (v.length === 0) return "";
+  if (v.length <= 2) return v.replace(/^(\d{0,2})/, "($1");
+  if (v.length <= 6) return v.replace(/^(\d{2})(\d{0,4})/, "($1) $2");
+  if (v.length <= 10) return v.replace(/^(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+  return v.replace(/^(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+}
+
+if (whatsappEl) {
+  whatsappEl.addEventListener("input", () => {
+    const start = whatsappEl.selectionStart;
+    const before = whatsappEl.value.length;
+    whatsappEl.value = maskWhatsApp(whatsappEl.value);
+    const after = whatsappEl.value.length;
+    // Reposiciona o cursor de forma simples
+    const pos = start + (after - before);
+    try { whatsappEl.setSelectionRange(pos, pos); } catch (_) {}
+  });
+}
+
+/* --- Validadores ------------------------------------------------------ */
+const validators = {
+  nome: v => {
+    const t = v.trim();
+    if (!t) return "Informe seu nome.";
+    if (t.length < 2) return "O nome precisa ter pelo menos 2 caracteres.";
+    return "";
+  },
+  email: v => {
+    const t = v.trim();
+    if (!t) return "Informe seu e-mail.";
+    // Regex pragmática
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(t)) return "Informe um e-mail válido.";
+    return "";
+  },
+  whatsapp: v => {
+    const digits = v.replace(/\D/g, "");
+    if (!digits) return "Informe seu WhatsApp.";
+    if (digits.length < 10) return "Informe DDD + número.";
+    if (digits.length > 11) return "Número com dígitos demais.";
+    return "";
+  },
+  consent: (_, el) => {
+    if (!el || !el.checked) return "É necessário aceitar para continuar.";
+    return "";
+  }
+};
+
+function getFieldWrapper(name) {
+  if (name === "consent") return consentField;
+  return form.querySelector(`[name="${name}"]`)?.closest(".field");
+}
+
+function showError(name, message) {
+  const field = getFieldWrapper(name);
+  const errEl = form.querySelector(`[data-err-for="${name}"]`);
+  if (!field) return;
+  field.classList.toggle("invalid", Boolean(message));
+  if (errEl) errEl.textContent = message || "";
+}
+
+function validateField(name) {
+  const input = form.querySelector(`[name="${name}"]`);
+  if (!input) return true;
+  const message = validators[name] ? validators[name](input.value, input) : "";
+  showError(name, message);
+  return !message;
+}
+
+function validateAll() {
+  let firstInvalid = null;
+  Object.keys(validators).forEach(name => {
+    const ok = validateField(name);
+    if (!ok && !firstInvalid) {
+      firstInvalid = form.querySelector(`[name="${name}"]`);
+    }
+  });
+  return firstInvalid;
+}
+
+// Validação em tempo real após primeiro toque
+Object.keys(validators).forEach(name => {
+  const input = form.querySelector(`[name="${name}"]`);
+  if (!input) return;
+
+  input.addEventListener("blur", () => validateField(name));
+  input.addEventListener("input", () => {
+    const field = getFieldWrapper(name);
+    if (field && field.classList.contains("invalid")) validateField(name);
+  });
+  input.addEventListener("change", () => {
+    const field = getFieldWrapper(name);
+    if (field && field.classList.contains("invalid")) validateField(name);
+  });
+});
+
+/* --- Estados do botão ------------------------------------------------ */
+function setLoading(loading) {
+  submitBtn.disabled = loading;
+  submitBtn.classList.toggle("is-loading", loading);
+}
+
+function setStatus(type, message) {
+  formStatus.className = "form-status" + (type ? " " + type : "");
+  formStatus.textContent = message || "";
+}
+
+/* --- Estado de sucesso ----------------------------------------------- */
+function showSuccess() {
+  const card = form.closest(".form-card");
+  if (!card) return;
+
+  card.innerHTML = `
+    <div class="form-success">
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m4 12.5 5 5L20 6.5"/>
+        </svg>
+      </div>
+      <h3>Bem-vindo(a) à <em>Vitta!</em></h3>
+      <p>
+        Seu cadastro foi recebido com sucesso. Em breve você começará a receber
+        nossas novidades e ofertas exclusivas.
+      </p>
+      <a href="#inicio" class="btn btn-ghost">Voltar ao início</a>
+    </div>
+  `;
+
+  // Rolagem suave até o card
+  card.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+    block: "center"
+  });
+}
+
+/* --- Envio ----------------------------------------------------------- */
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (formSubmittedOnce) return; // previne duplo envio
+
+  setStatus("", "");
+
+  const firstInvalid = validateAll();
+  if (firstInvalid) {
+    firstInvalid.focus({ preventScroll: false });
+    setStatus("err", "Verifique os campos destacados antes de continuar.");
+    track("form_error", { form: "lead_vitta", reason: "validation" });
+    return;
+  }
+
+  const payload = {
+    nome: $("#nome").value.trim(),
+    email: $("#email").value.trim(),
+    whatsapp: $("#whatsapp").value.replace(/\D/g, ""),
+    whatsappFormatado: $("#whatsapp").value.trim(),
+    consentimento: consentEl.checked,
+    origem: window.location.href,
+    enviadoEm: new Date().toISOString()
+  };
+
+  track("form_submit", { form: "lead_vitta" });
+
+  /* Se não há endpoint configurado, apenas valida e informa. */
+  if (!VITTA_CONFIG.leadEndpoint) {
+    console.info("[Vitta] Endpoint não configurado. Payload validado:", payload);
+    setStatus(
+      "",
+      "Cadastro validado. Configure VITTA_CONFIG.leadEndpoint para ativar o envio real."
+    );
+    // Não marca como enviado para permitir integração futura
+    return;
+  }
+
+  formSubmittedOnce = true;
+  setLoading(true);
+
+  try {
+    const response = await fetch(VITTA_CONFIG.leadEndpoint, {
+      method: VITTA_CONFIG.leadMethod,
+      headers: VITTA_CONFIG.leadHeaders,
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    track("lead_conversion", {
+      form: "lead_vitta",
+      value: 1,
+      currency: "BRL"
+    });
+
+    showSuccess();
+  } catch (error) {
+    console.error("[Vitta] Erro ao enviar lead:", error);
+    formSubmittedOnce = false;
+    setStatus(
+      "err",
+      "Não foi possível concluir o cadastro agora. Tente novamente ou fale com a gente pelo e-mail do rodapé."
+    );
+    track("form_error", { form: "lead_vitta", reason: "network" });
+  } finally {
+    setLoading(false);
+  }
+});
+
+/* --------------------------------------------------------------------------
+   8. APLICAÇÃO DE CONFIGURAÇÃO
+   -------------------------------------------------------------------------- */
+(function applyConfig() {
+  const { contact, social, legal } = VITTA_CONFIG;
+
+  // E-mail no rodapé
+  const mailLink = $("#footerMailLink");
+  const mailText = $("#footerMailText");
+  if (mailLink) mailLink.href = "mailto:" + contact.email;
+  if (mailText) mailText.textContent = contact.email;
+
+  // Telefone no rodapé
+  const phoneLink = $("#footerPhoneLink");
+  const phoneText = $("#footerPhoneText");
+  if (phoneLink) phoneLink.href = contact.phoneHref || "#";
+  if (phoneText) phoneText.textContent = contact.phoneLabel;
+
+  // Redes sociais
+  $$("[data-social]").forEach(el => {
+    const key = el.getAttribute("data-social");
+    if (social[key] && social[key] !== "#") {
+      el.href = social[key];
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    } else {
+      el.href = "#";
+      el.addEventListener("click", ev => {
+        // Não bloqueia o CTA de e-mail (mailto)
+        if (key !== "mail") ev.preventDefault();
+      });
+    }
+  });
+
+  // Páginas legais
+  $$("[data-legal]").forEach(el => {
+    const key = el.getAttribute("data-legal");
+    if (legal[key] && legal[key] !== "#") {
+      el.href = legal[key];
+    } else {
+      el.href = "#";
+      el.addEventListener("click", ev => ev.preventDefault());
+    }
+  });
+
+  // Ano
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
